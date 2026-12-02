@@ -1,6 +1,8 @@
 # Slack Coding Agent
 
-A Slack-triggered Pi recipe that lazily clones one granted GitHub repository, implements a coding request, verifies it, opens a pull request, and reports progress in the originating Slack thread.
+A Slack-triggered coding agent that implements a request in a granted GitHub repository and opens a pull request.
+
+It lazily clones the one granted repository, verifies its change, opens the pull request, and reports progress in the originating Slack thread.
 
 The recipe uses the runtime repository-grant model: `runtime.github.repositories` authorizes the repository without making it an eager task checkout. At task time the agent resolves the sole grant and uses normal HTTPS `git clone` and `gh` commands with short-lived managed credentials.
 
