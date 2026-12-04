@@ -9,7 +9,7 @@ The recipe uses the runtime repository-grant model: `runtime.github.repositories
 - `SYSTEM.md` defines the repository, Slack, safety, and memory workflow.
 - `package.json` declares the Slack channel (`pi.channels`), limited to the `read`, `reply` and `react` commands. The agent uses the provider-neutral `channels` tool, and Slack's bot token never enters the sandbox.
 - `agents/agent.yaml` selects the managed model, the built-in tools and `channels`.
-- `extensions/continue-until-reply.mjs` treats the final `channels reply` as the end of a request: a turn that ends without one is continued, up to 12 times (`MAX_CONTINUATIONS`), then asked to report what it has. It replaces the channel's own required-reply guard, which `requireReply: false` turns off so only one handler reacts when a turn ends.
+- `extensions/continue-until.mjs` treats the final `channels reply` as the end of a request: a turn that ends without one is continued, up to 12 times (`MAX_CONTINUATIONS`), then asked to report what it has. It replaces the channel's own required-reply guard, which `requireReply: false` turns off so only one handler reacts when a turn ends.
 - `slack-app/manifest.template.json` and `scripts/configure-slack-app.mjs` create or update the Slack app through Slack's Manifest API.
 - `.introspection/slack-coding-agent.yaml` declares the GitHub grant; deployment binds the required `slack` connector to the runtime environment.
 

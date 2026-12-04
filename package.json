@@ -23,7 +23,7 @@
       "./agents/*.yaml"
     ],
     "extensions": [
-      "./extensions/continue-until-reply.mjs"
+      "./extensions/continue-until.mjs"
     ],
     "channels": [
       {
