@@ -7,8 +7,9 @@ The recipe uses the runtime repository-grant model: `runtime.github.repositories
 ## Package shape
 
 - `SYSTEM.md` defines the repository, Slack, safety, and memory workflow.
-- `agents/agent.yaml` selects the managed model, built-in tools, Ralph checkpoint tool, and four Slack MCP tools.
-- `extensions/ralph-loop.mjs` continues non-terminal work through structured `ralph_status` checkpoints, with a finite safety ceiling.
+- `package.json` declares the Slack channel (`pi.channels`), limited to the `read`, `reply` and `react` commands. The agent uses the provider-neutral `channels` tool, and Slack's bot token never enters the sandbox.
+- `agents/agent.yaml` selects the managed model, the built-in tools and `channels`.
+- `extensions/continue-until-reply.mjs` treats the final `channels reply` as the end of a request: a turn that ends without one is continued, up to 12 times (`MAX_CONTINUATIONS`), then asked to report what it has. It replaces the channel's own required-reply guard, which `requireReply: false` turns off so only one handler reacts when a turn ends.
 - `slack-app/manifest.template.json` and `scripts/configure-slack-app.mjs` create or update the Slack app through Slack's Manifest API.
 - `.introspection/slack-coding-agent.yaml` declares the GitHub grant; deployment binds the required `slack` connector to the runtime environment.
 
@@ -98,7 +99,9 @@ When an authenticated task has durable memory, the agent maintains a concise `/w
 introspection check
 ```
 
-The live capability check belongs in staging because local Pi cannot faithfully reproduce Slack ingress or the managed GitHub credential helper.
+To try a change against real Slack events, run `introspection dev` from this repository: an event sent to the development runtime starts a cloud sandbox with your local files. `introspection local` has no Slack ingress or provider proxy, so channel tools do not work there.
+
+To let the agent read files people attach in Slack (logs, screenshots), add `fetch_file` to the channel's `commands` and the `files:read` scope to the Slack app and the connector, then authorize the workspace again.
 
 ## License
 

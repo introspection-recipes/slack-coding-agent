@@ -1,6 +1,6 @@
 name: slack-coding-agent
 path: .
-description: Slack-triggered coding agent with a bounded Ralph continuation loop
+description: Slack-triggered coding agent that works a request through to its final reply
 runtime:
   llm_mode: managed
   github:
