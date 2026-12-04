@@ -8,18 +8,9 @@ tools:
   - bash
   - edit
   - write
-  - ralph_status
+  - channels
 skills: []
 subagents: []
-mcp:
-  mode: tools
-  servers:
-    slack:
-      include:
-        - send_message
-        - react
-        - read_thread
-        - get_permalink
 system_instructions:
   mode: append
   content: |
